@@ -171,8 +171,14 @@ def fetch_hydra_games(
     tz_name: str,
 ) -> list[IihfGame]:
     headers = {"User-Agent": user_agent}
-    response = httpx.get(hydra_url, headers=headers, timeout=30.0, follow_redirects=True)
-    response.raise_for_status()
+    try:
+        response = httpx.get(hydra_url, headers=headers, timeout=30.0, follow_redirects=True)
+    except httpx.TransportError as exc:
+        print(f"WARNING: IIHF Hydra unreachable for event {event_id} ({exc}), skipping")
+        return []
+    if response.status_code >= 400:
+        print(f"WARNING: IIHF Hydra {response.status_code} for event {event_id}, skipping")
+        return []
     soup = BeautifulSoup(response.text, "html.parser")
 
     games: list[IihfGame] = []

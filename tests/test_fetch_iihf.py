@@ -45,3 +45,27 @@ def test_parse_hydra_row_scheduled_game() -> None:
 
 def test_parse_hydra_row_too_few_cells() -> None:
     assert _parse_hydra_row(["26 May 2026, Tue 20:20"], 969, "WM", "Europe/Zurich") is None
+
+
+def test_fetch_hydra_games_skips_on_http_error(monkeypatch) -> None:
+    import httpx
+
+    from src.fetch_iihf import fetch_hydra_games
+
+    def fake_get(url, **kwargs):
+        return httpx.Response(403, request=httpx.Request("GET", url))
+
+    monkeypatch.setattr("src.fetch_iihf.httpx.get", fake_get)
+    assert fetch_hydra_games("https://stats.iihf.com/Hydra/969/", 969, "WM", "ua", "Europe/Zurich") == []
+
+
+def test_fetch_hydra_games_skips_on_transport_error(monkeypatch) -> None:
+    import httpx
+
+    from src.fetch_iihf import fetch_hydra_games
+
+    def fake_get(url, **kwargs):
+        raise httpx.ConnectError("boom")
+
+    monkeypatch.setattr("src.fetch_iihf.httpx.get", fake_get)
+    assert fetch_hydra_games("https://stats.iihf.com/Hydra/969/", 969, "WM", "ua", "Europe/Zurich") == []
