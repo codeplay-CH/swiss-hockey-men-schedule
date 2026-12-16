@@ -128,6 +128,22 @@
     "source": "sihf"
   },
   {
+    "id": "sihf-2027-02-11-SUI-FIN-08-02-2027-14-02-2027-beijer-hockey-game",
+    "date": "2027-02-11",
+    "time": "20:15",
+    "starts_at": "2027-02-11T20:15:00+01:00",
+    "home_team": "SUI",
+    "away_team": "FIN",
+    "venue": "OYM hall, Zug, Switzerland",
+    "tournament": "08.02.2027 - 14.02.2027: Beijer Hockey Games in SWE",
+    "score_home": null,
+    "score_away": null,
+    "status": "scheduled",
+    "iihf_game_id": null,
+    "iihf_event_id": null,
+    "source": "sihf"
+  },
+  {
     "id": "sihf-2027-02-13-SWE-SUI-08-02-2027-14-02-2027-beijer-hockey-game",
     "date": "2027-02-13",
     "time": "16:00",
